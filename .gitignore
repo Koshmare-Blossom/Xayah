@@ -1,0 +1,25 @@
+# Build artefacts
+bin/
+agent/Bin/
+*.o
+*.obj
+*.exe
+*.bin
+
+# Generated headers (rebuilt by make)
+agent/Include/Hashes.h
+agent/Include/Strings.h
+
+# Real / stomping loader (local only, not versioned)
+loader/
+
+# Test loader binary
+tools/loader/*.exe
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
