@@ -62,6 +62,11 @@ FUNCTIONS = {
     "HASH_PEEKNAMEDPIPE":         ("PeekNamedPipe",         False),
     "HASH_TERMINATEPROCESS":      ("TerminateProcess",      False),
     "HASH_GETCURRENTPROCESSID":   ("GetCurrentProcessId",   False),
+    # ScoffLdr SEC_IMAGE map
+    "HASH_CREATEFILEA":           ("CreateFileA",           False),
+    "HASH_CREATEFILEMAPPINGA":    ("CreateFileMappingA",    False),
+    "HASH_MAPVIEWOFFILE":         ("MapViewOfFile",         False),
+    "HASH_UNMAPVIEWOFFILE":       ("UnmapViewOfFile",       False),
     # Ntdll (not in winternl.h exports, resolved by name hash)
     "HASH_NTDELAYEXECUTION":          ("NtDelayExecution",           False),
     "HASH_LDRLOADDLL":                ("LdrLoadDll",                 False),

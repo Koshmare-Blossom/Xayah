@@ -33,6 +33,8 @@ STRINGS = {
     "XS_MSVCRT":    "msvcrt.dll",
     "XS_SHELL_CMD": "cmd.exe /c ",
     "XS_CT_HDR":    "Content-Type: application/octet-stream",
+    # ScoffLdr SEC_IMAGE cover (System32)
+    "XS_STOMP_PATH": "C:\\Windows\\System32\\xpsservices.dll",
 }
 
 

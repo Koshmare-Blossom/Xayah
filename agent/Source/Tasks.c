@@ -10,7 +10,7 @@
 #include <Transport.h>
 #include <Evasion.h>
 #include <Memory.h>
-#include <CoffeeLdr.h>
+#include <ScoffLdr.h>
 
 /* ------------------------------------------------------------------ */
 /* Send console output to the handler                                  */
@@ -272,10 +272,10 @@ XAYAH VOID TaskInlineExecute( PXPARSER Parser )
 
     TransmitOutput( XAYAH_CB_INFO, "inline-execute: loading BOF", 27 );
 
-    Status = CoffeeLdr( STRING( "go" ), Object, ObjSize, NULL, 0 );
+    Status = ScoffLdr( STRING( "go" ), Object, ObjSize, NULL, 0 );
 
     if ( Status != 0 )
-        TransmitOutput( XAYAH_CB_ERROR, "inline-execute: CoffeeLdr failed", 32 );
+        TransmitOutput( XAYAH_CB_ERROR, "inline-execute: ScoffLdr failed", 31 );
     else
         TransmitOutput( XAYAH_CB_GOOD, "inline-execute: done", 20 );
 }

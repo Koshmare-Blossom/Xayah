@@ -2,6 +2,10 @@
 
 What exists today, what is left, and the larger direction for Xayah.
 
+**North star:** same role as Jhin (evasive 3rd-party PIC agent + BOF/shellcode execution), but more modern residency/evasion, and operator features Jhin never shipped (native shell already, then FS / process / config / malleable C2).
+
+> LOC note: GitHub "75k lines" on Jhin is mostly duplicated `Native.h` (~22k x2). Real agent+handler code is ~6k for Jhin vs ~7k for Xayah. The gap to close is **features and depth**, not raw line count.
+
 ## Done
 
 - [x] PIC agent (PEB walk, ROR-13 hashes, TEB instance)
@@ -9,47 +13,71 @@ What exists today, what is left, and the larger direction for Xayah.
 - [x] Indirect syscalls (FreshyCalls / Zw*)
 - [x] WinHTTP transport + check-in / task poll
 - [x] Commands: `sleep`, `shell`, `shellex`, `exit`
-- [x] `inline-execute` (CoffeeLdr / BOF)
+- [x] `inline-execute` (ScoffLdr / BOF, SEC_IMAGE stomp + private fallback)
 - [x] Sleep obfuscation (XOR image while waiting)
 - [x] Call-stack spoofing (ntdll gadget)
 - [x] Patchless AMSI (HWBP + VEH)
 - [x] Go handler ↔ Mugen WebSocket service
 - [x] Dev test loader (`tools/loader`)
 - [x] Real stomping loader (local only, not in git)
+- [x] ScoffLdr research PoC (external repo) + ported into agent `inline-execute`
+
+### Already ahead of Jhin
+
+- Native `shell` (Jhin has none)
+- Stack spoof on CreateProcess / WinHttp
+- AMSI HWBP more complete than Jhin's stub
+- Working Mugen path (Jhin targets Havoc)
+
+### Behind Jhin (parity to close)
+
+- [ ] Shellcode technique pipeline: `shellcode-load` / `inject` / `spawn` (loadable inject module)
+- [ ] Real Ekko (timer-queue + encrypt), not only XOR+NtDelay
+- [ ] CFG / call-target helpers where useful
+- [ ] Shipped BOF set + operator helpers (e.g. `ps` family)
+- [ ] Beacon API inject/spawn/token stubs filled enough for common BOFs
 
 ---
 
-## Near term
+## Near term (build order)
 
-### Agent / tasks
+### 1. Jhin parity - execution
+
+- [ ] `shellcode-load` (encrypted technique blob in memory)
+- [ ] `shellcode-inject` / `shellcode-spawn` wired to loaded technique
+- [ ] Minimal inject module (OpenProcess → alloc → write → RX → thread), modernized later
+- [ ] Fill Beacon inject/spawn/token enough for TrustedSec-style BOFs
+
+### 2. Beyond Jhin - operator surface
 
 - [ ] File system: `ls`, `cd`, `pwd`, `cat`, `upload`, `download`, `rm`, `mkdir`
 - [ ] Process: `ps`, `kill`, `getuid` / token info
-- [ ] Shellcode load / inject / spawn (self + remote process)
 - [ ] Job / token impersonation where useful for FS and process ops
-- [ ] Cleaner task I/O errors back to the operator (structured replies)
+- [ ] Cleaner structured task errors back to the operator
 
-### Evasion
+### 3. Modern evasion (Scoff-era + sleep/spoof)
 
+- [x] Port ScoffLdr residency into agent BOF path (SEC_IMAGE / no RWX / wipe)
 - [ ] ETW bypass (HWBP / patchless), currently deferred
-- [ ] Ekko / full timer-queue sleep (or harden current XOR sleep)
-- [ ] Heap / stack / call-site hygiene pass after spoof
-- [ ] Optional sleep encryption key rotation
+- [ ] Ekko / timer-queue sleep (or harden current XOR sleep)
+- [ ] Stack spoof unwindable (beyond single gadget)
+- [ ] HWBP setup without noisy `SetThreadContext` (NtContinue / PAGE_GUARD)
 - [ ] Configurable evasion profile (toggle spoof / sleep / AMSI at build or runtime)
 
-### Config & malleability
+### 4. Config & malleability
 
 - [ ] Unify agent config: no hardcoded host in source; inject at build from handler GUI
 - [ ] Malleable HTTP: multiple hosts, URI jitter, header profiles, User-Agent pools
 - [ ] HTTPS / proxy / pinned host options that match Mugen listeners
 - [ ] Sleep / jitter exposed cleanly from the client
 
-### Handler
+### 5. Handler
 
 - [ ] Build pipeline from Mugen GUI (`Generate`) that patches config into shellcode
 - [ ] Payload HTTP endpoint hardened (auth / one-shot / path malleable)
 - [ ] Better session metadata and reconnect handling
 - [ ] Command registration parity with what the agent actually supports
+- [ ] Fix `PROTOCOL.md` drift vs live IDs
 
 ---
 
@@ -59,7 +87,7 @@ What exists today, what is left, and the larger direction for Xayah.
 
 - [ ] Process injection suite (classic + less noisy variants)
 - [ ] Module stomping / sacrificial process helpers from the agent side
-- [ ] BOF ecosystem: standard Beacon API surface, known-good BOF set
+- [ ] BOF ecosystem: known-good BOF set + docs
 - [ ] Inline PE / reflective load path (separate from BOF)
 
 ### Opsec
@@ -79,11 +107,11 @@ What exists today, what is left, and the larger direction for Xayah.
 
 ## Long term / big ideas
 
-- **Full malleable C2 profile**: YAML/JSON profile driving URIs, headers, transform, sleep, like a small Cobalt-style malleable layer scoped to Xayah.
-- **Multi-transport**: HTTP(S) first, then optional DNS / SMB / other channels behind the same task protocol.
+- **Full malleable C2 profile**: YAML/JSON profile driving URIs, headers, transform, sleep.
+- **Multi-transport**: HTTP(S) first, then optional DNS / SMB / other channels.
 - **Peer / pivot**: socks, portfwd, named-pipe or SMB pivot between agents.
-- **Loader family** (kept out of public git): stomping, staged download, encrypted payload blobs, different parent/mitigation recipes.
-- **BOF-first operator model**: thin agent core, heavy lifting in BOFs (recon, lateral, creds) so the agent stays small.
-- **Mugen-native UX**: generate, configure, and task Xayah entirely from the client without hand-editing `XayahConfig`.
-- **Architecture split**: stable protocol crate/package shared by agent packing scripts and handler, so IDs never drift.
-- **Evasion research track**: keep sleep / spoof / bypass modular so new techniques can be swapped without rewriting transport.
+- **Loader family** (kept out of public git): stomping, staged download, encrypted payloads.
+- **BOF-first operator model**: thin agent core, heavy lifting in BOFs where it stays small.
+- **Mugen-native UX**: generate, configure, and task Xayah entirely from the client.
+- **Architecture split**: shared protocol package so IDs never drift.
+- **Evasion research track**: modular sleep / spoof / bypass (Scoff, moonwalk-class spoof, etc.).

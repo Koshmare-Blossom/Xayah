@@ -1,19 +1,13 @@
-#ifndef XAYAH_COFFEELDR_H
-#define XAYAH_COFFEELDR_H
+#ifndef XAYAH_SCOFFLDR_H
+#define XAYAH_SCOFFLDR_H
 
 #include <windows.h>
 
-typedef struct _COFFEE_PARAMS
-{
-    PCHAR  EntryName;
-    DWORD  EntryNameSize;
-    PVOID  CoffeeData;
-    SIZE_T CoffeeDataSize;
-    PVOID  ArgData;
-    SIZE_T ArgSize;
-} COFFEE_PARAMS, *PCOFFEE_PARAMS;
-
 #define MACHINETYPE_AMD64 0x8664
+
+#ifndef SEC_IMAGE
+#define SEC_IMAGE 0x1000000
+#endif
 
 #pragma pack(push,1)
 
@@ -73,7 +67,7 @@ typedef struct _SECTION_MAP
     SIZE_T  Size;
 } SECTION_MAP, *PSECTION_MAP;
 
-typedef struct _COFFEE
+typedef struct _SCOFFEE
 {
     struct {
         PVOID         Original;
@@ -90,9 +84,16 @@ typedef struct _COFFEE
 
     PSECTION_MAP      SecMap;
     PCHAR             FunMap;
-} COFFEE, *PCOFFEE;
 
-DWORD CoffeeLdr( PCHAR EntryName, PVOID CoffeeData, SIZE_T CoffeeSize, PVOID ArgData, SIZE_T ArgSize );
+    /* SEC_IMAGE residency (Scoff) */
+    BOOL              Stomped;
+    HANDLE            SecFile;
+    HANDLE            SecMapH;
+    PVOID             SecView;
+} SCOFFEE, *PSCOFFEE;
+
+/* Modern COFF/BOF loader: SEC_IMAGE stomp preferred, private RW→RX fallback. Never RWX. */
+DWORD ScoffLdr( PCHAR EntryName, PVOID ObjectData, SIZE_T ObjectSize, PVOID ArgData, SIZE_T ArgSize );
 
 /* Beacon Object API hashes (must match TrustedSec/CS BOF ABI) */
 #define COFFAPI_BEACONDATAPARSER                0xd0d30e22
@@ -171,4 +172,4 @@ VOID    BeaconCleanupProcess( PROCESS_INFORMATION* pInfo );
 BOOL   toWideChar( PCHAR src, PWCHAR dst, INT max );
 UINT32 swap_endianess( UINT32 indata );
 
-#endif /* XAYAH_COFFEELDR_H */
+#endif /* XAYAH_SCOFFLDR_H */
