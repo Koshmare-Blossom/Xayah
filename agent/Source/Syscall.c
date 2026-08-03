@@ -23,7 +23,7 @@ typedef struct _NT_EXPORT_ENTRY {
 } NT_EXPORT_ENTRY;
 
 #define MAX_NT_EXPORTS  600
-#define SYS_STUB_COUNT  6
+#define SYS_STUB_COUNT  8
 #define SYS_STUB_STRIDE 19   /* bytes per SYS_STUB in Syscall.asm */
 #define SYS_SSN_OFFSET  15   /* SSN dword offset within each stub */
 
@@ -190,6 +190,8 @@ XAYAH BOOL SyscallInit( VOID )
         HASH_NTFREEVIRTUALMEMORY,
         HASH_NTCREATETHREADEX,
         HASH_NTWRITEVIRTUALMEMORY,
+        HASH_NTOPENPROCESS,
+        HASH_NTCLOSE,
     };
 
     PBYTE StubStart = StubBlock + 8; /* after SysGadget dq */

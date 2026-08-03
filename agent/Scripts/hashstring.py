@@ -76,6 +76,8 @@ FUNCTIONS = {
     "HASH_NTFREEVIRTUALMEMORY":       ("NtFreeVirtualMemory",        False),
     "HASH_NTWRITEVIRTUALMEMORY":      ("NtWriteVirtualMemory",       False),
     "HASH_NTCREATETHREADEX":          ("NtCreateThreadEx",           False),
+    "HASH_NTOPENPROCESS":             ("NtOpenProcess",              False),
+    "HASH_NTCLOSE":                   ("NtClose",                    False),
     "HASH_NTQUERYSYSTEMINFORMATION":  ("NtQuerySystemInformation",   False),
     # WinHTTP
     "HASH_WINHTTPQUERYDATAAVAIL": ("WinHttpQueryDataAvailable", False),

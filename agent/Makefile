@@ -32,7 +32,8 @@ SOURCES     := Source/Main.c \
                Source/Spoof.c \
                Source/Bypass.c \
                Source/Evasion.c \
-               Source/ScoffLdr.c
+               Source/ScoffLdr.c \
+               Source/Inject.c
 
 SOURCES_DBG := $(SOURCES) Source/Debug.c
 

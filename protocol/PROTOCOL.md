@@ -142,6 +142,31 @@ Run a Beacon Object File (COFF) via ScoffLdr.
 [bytes: coff_object]   Raw .o object
 ```
 
+### 0x205 - CMD_SHELLCODE_LOAD
+
+Load a PIC inject technique (XOR-encrypted at rest). Optional: builtin inject is used when none is loaded.
+
+**Payload:**
+```
+[u32: technique]   0x1 = inject, 0x2 = spawn (spawn not implemented)
+[u32: format]      0x1 = bin, 0x2 = coff (coff not implemented)
+[bytes: binary]    Technique PIC (entry = start)
+```
+
+### 0x206 - CMD_SHELLCODE_INJECT
+
+Inject shellcode into a remote process (loaded technique or builtin).
+
+**Payload:**
+```
+[u32: pid]
+[u32: arch]        0x1 = x64, 0x2 = x86
+[bytes: payload]   Shellcode to inject
+[u64: offset]      Entry offset into payload
+[bytes: argv]      Optional argument blob
+[u32: flags]
+```
+
 ---
 
 ## Notes

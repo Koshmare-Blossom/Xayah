@@ -31,7 +31,8 @@ What exists today, what is left, and the larger direction for Xayah.
 
 ### Behind Jhin (parity to close)
 
-- [ ] Shellcode technique pipeline: `shellcode-load` / `inject` / `spawn` (loadable inject module)
+- [x] Shellcode technique pipeline: `shellcode-load` / `shellcode-inject` (+ builtin fallback)
+- [ ] `shellcode-spawn` technique
 - [ ] Real Ekko (timer-queue + encrypt), not only XOR+NtDelay
 - [ ] CFG / call-target helpers where useful
 - [ ] Shipped BOF set + operator helpers (e.g. `ps` family)
@@ -43,9 +44,10 @@ What exists today, what is left, and the larger direction for Xayah.
 
 ### 1. Jhin parity - execution
 
-- [ ] `shellcode-load` (encrypted technique blob in memory)
-- [ ] `shellcode-inject` / `shellcode-spawn` wired to loaded technique
-- [ ] Minimal inject module (OpenProcess → alloc → write → RX → thread), modernized later
+- [x] `shellcode-load` (encrypted technique blob in memory)
+- [x] `shellcode-inject` wired to loaded technique (builtin if none)
+- [x] Minimal inject module (`tools/inject`, Open -> Alloc RW -> Write -> RX -> thread)
+- [ ] `shellcode-spawn`
 - [ ] Fill Beacon inject/spawn/token enough for TrustedSec-style BOFs
 
 ### 2. Beyond Jhin - operator surface

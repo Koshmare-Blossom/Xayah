@@ -44,6 +44,7 @@ VOID   ParserNew(     PXPARSER Parser, PVOID Buffer, UINT32 Size );
 VOID   ParserDestroy( PXPARSER Parser );
 
 UINT32 ParseInt32(  PXPARSER Parser );           /* little-endian (handler response) */
+UINT64 ParseInt64(  PXPARSER Parser );           /* little-endian u64 */
 BYTE   ParseByte(   PXPARSER Parser );
 PVOID  ParseBytes(  PXPARSER Parser, PUINT32 OutSize );
 

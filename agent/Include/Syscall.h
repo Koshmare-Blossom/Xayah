@@ -81,4 +81,15 @@ NTSTATUS SysNtWriteVirtualMemory(
     PSIZE_T NumberOfBytesWritten
 );
 
+NTSTATUS SysNtOpenProcess(
+    PHANDLE            ProcessHandle,
+    ACCESS_MASK        DesiredAccess,
+    POBJECT_ATTRIBUTES ObjectAttributes,
+    PCLIENT_ID         ClientId
+);
+
+NTSTATUS SysNtClose(
+    HANDLE Handle
+);
+
 #endif /* XAYAH_SYSCALL_H */

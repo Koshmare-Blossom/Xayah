@@ -117,6 +117,16 @@ XAYAH UINT32 ParseInt32( PXPARSER Parser )
     return v; /* native LE on x86 */
 }
 
+XAYAH UINT64 ParseInt64( PXPARSER Parser )
+{
+    UINT64 v = 0;
+    if ( Parser->Length < 8 ) return 0;
+    MemCopy( &v, Parser->Buffer, sizeof(UINT64) );
+    Parser->Buffer  = C_PTR( U_PTR(Parser->Buffer) + 8 );
+    Parser->Length -= 8;
+    return v;
+}
+
 XAYAH BYTE ParseByte( PXPARSER Parser )
 {
     BYTE b = 0;

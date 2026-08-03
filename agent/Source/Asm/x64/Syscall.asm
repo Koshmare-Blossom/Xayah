@@ -47,9 +47,11 @@ Sys%1_Ssn:
 ; ---- Stubs ---------------------------------------------------------
 ; Add / remove entries freely; SyscallInit resolves SSNs by EAT sort.
 
-SYS_STUB NtProtectVirtualMemory    ; used in TaskShellEx
+SYS_STUB NtProtectVirtualMemory    ; used in TaskShellEx / inject
 SYS_STUB NtDelayExecution          ; used in sleep / XayahExit
-SYS_STUB NtAllocateVirtualMemory   ; future: stealthy memory allocation
-SYS_STUB NtFreeVirtualMemory       ; future: complement to Allocate
-SYS_STUB NtCreateThreadEx          ; future: remote thread injection
-SYS_STUB NtWriteVirtualMemory      ; future: remote process write
+SYS_STUB NtAllocateVirtualMemory   ; sleep / scoff / inject
+SYS_STUB NtFreeVirtualMemory       ; sleep / scoff / inject
+SYS_STUB NtCreateThreadEx          ; remote thread injection
+SYS_STUB NtWriteVirtualMemory      ; remote process write
+SYS_STUB NtOpenProcess             ; remote inject
+SYS_STUB NtClose                   ; handle cleanup

@@ -12,6 +12,7 @@
 #include <Syscall.h>
 #include <Tasks.h>
 #include <Memory.h>
+#include <Inject.h>
 
 /* ------------------------------------------------------------------ */
 /* Protocol constants                                                  */
@@ -147,6 +148,14 @@ typedef struct _INSTANCE {
     PVOID  ProcessHeap;
     PTEB   Teb;
     DWORD  Sleep; /* ms */
+
+    /* ---- Loadable shellcode techniques (XOR at rest) ---- */
+    struct {
+        PINJECT_TECH Inject;
+        SIZE_T       InjectLength;
+        UINT32       Key[ 4 ];
+        UINT32       Rng;
+    } Shellcode;
 
     /* ---- Task dispatch table ---- */
     XTASK  Tasks[ XAYAH_MAX_TASKS ];
