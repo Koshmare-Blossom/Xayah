@@ -3,17 +3,17 @@ SECTIONS
     .text :
     {
         /*
-         * Ordre CRITIQUE :
+         * CRITICAL order:
          * 1. Entry point (asm .text$A)
-         * 2. Code C de l'agent (.text$B)
-         * 3. Helpers RIP (.text$F): AVANT .rdata !
-         *    STRING/SYMBOL/WSTRING appellent GetRIP() via un call relatif.
-         * 4. Toutes les données read-only (.rdata*) de TOUS les fichiers objets
-         *    (strings des macros STRING/WSTRING/SYMBOL de chaque .c)
-         * 5. Tag ENDOFCODE HARDCODÉ ICI: toujours APRÈS tout le .rdata*
-         *    extract.py coupe le shellcode ici.
-         *    Ne pas placer XAYAH_END_TAG dans un fichier .c : le linker
-         *    ne garantit pas qu'il arrive après les strings des autres unités.
+         * 2. Agent C code (.text$B)
+         * 3. RIP helpers (.text$F): BEFORE .rdata
+         *    STRING/SYMBOL/WSTRING call GetRIP() via a relative call.
+         * 4. All read-only data (.rdata*) from every object file
+         *    (STRING/WSTRING/SYMBOL macro strings from each .c)
+         * 5. ENDOFCODE tag HARDCODED HERE: always AFTER all .rdata*
+         *    extract.py cuts the shellcode at this marker.
+         *    Do not put XAYAH_END_TAG in a .c file: the linker does not
+         *    guarantee it lands after strings from other translation units.
          */
         *( .text$A )
         *( .text$B )
@@ -22,7 +22,7 @@ SECTIONS
 
         /*
          * "ENDOFCODE" = 0x45 0x4E 0x44 0x4F 0x46 0x43 0x4F 0x44 0x45
-         * Placé ICI : après tous les .rdata* → extract.py coupe au bon endroit.
+         * Placed HERE: after all .rdata* so extract.py cuts at the right spot.
          */
         BYTE(0x45) BYTE(0x4E) BYTE(0x44) BYTE(0x4F)
         BYTE(0x46) BYTE(0x43) BYTE(0x4F) BYTE(0x44)

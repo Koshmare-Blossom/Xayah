@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-extract.py: Extrait le shellcode brut de la section .text du PE Xayah.
+extract.py: Extract raw shellcode from the Xayah PE .text section.
 
-Usage :
+Usage:
     python3 Scripts/extract.py -f Bin/Xayah.x64.exe -o Bin/Xayah.x64.bin
 """
 import pefile
@@ -34,4 +34,4 @@ if __name__ == "__main__":
     with open(args.o, "wb") as f:
         f.write(sc)
 
-    print(f"[+] Shellcode extracted : {len(sc)} bytes → {args.o}")
+    print(f"[+] Shellcode extracted : {len(sc)} bytes -> {args.o}")
