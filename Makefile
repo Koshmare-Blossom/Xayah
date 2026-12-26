@@ -27,7 +27,7 @@ AGENT_DIR   := $(ROOT_DIR)agent
 BIN_DIR     := $(ROOT_DIR)bin
 
 MUGEN_HOST  ?= 127.0.0.1:40056
-MUGEN_PATH  ?= service-xayah
+MUGEN_PATH  ?= service-endpoint
 MUGEN_PASS  ?=
 DEBUG       ?= 0
 
@@ -41,7 +41,7 @@ GREEN := $(ESC)[32m
 RED   := $(ESC)[31m
 RESET := $(ESC)[0m
 
-.PHONY: all handler agent test clean run-handler help
+.PHONY: all handler agent lab-agent test clean run-handler help
 
 # ------------------------------------------------------------------------------
 all: handler
@@ -57,6 +57,10 @@ agent:
 	@printf '%s\n' "$(CYAN)[C] $(RESET) building Windows shellcode agent..."
 	@$(MAKE) -C $(AGENT_DIR) x64
 	@printf '%s\n' "$(GREEN)[C] $(RESET) agent built -> $(AGENT_DIR)/Bin/Xayah.x64.bin"
+
+# VirtualBox NAT lab (C2 https://10.0.2.2:40056/xayah) — copy Bin/* into the VM
+lab-agent:
+	@bash "$(ROOT_DIR)scripts/build-lab-agent.sh"
 
 # --- Tests --------------------------------------------------------------------
 test:
@@ -97,6 +101,7 @@ help:
 	@printf '%s\n' "$(CYAN)Available targets:$(RESET)"
 	@printf '%s\n' "  make              -> build Go handler"
 	@printf '%s\n' "  make agent        -> build Windows shellcode agent (MinGW + nasm required)"
+	@printf '%s\n' "  make lab-agent    -> agent for VBox NAT VM (10.0.2.2:40056 TLS)"
 	@printf '%s\n' "  make test         -> Go unit tests"
 	@printf '%s\n' "  make clean        -> remove build artifacts"
 	@printf '%s\n' "  make run-handler  -> start the handler"
@@ -109,7 +114,7 @@ help:
 	@printf '%s\n' ""
 	@printf '%s\n' "$(CYAN)Agent build prerequisites:$(RESET)"
 	@printf '%s\n' "  sudo apt install nasm mingw-w64"
-	@printf '%s\n' "  pip3 install pefile"
+	@printf '%s\n' "  cd agent && make deps   # .venv + pefile (recommended on Arch)"
 	@printf '%s\n' "  make agent"
 	@printf '%s\n' ""
 	@printf '%s\n' "$(CYAN)Full example:$(RESET)"

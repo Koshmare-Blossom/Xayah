@@ -23,6 +23,11 @@
 #define XAYAH_CMD_INLINE_EXECUTE 0x204  /* Execute a Beacon Object File (COFF) */
 #define XAYAH_CMD_SHELLCODE_LOAD   0x205  /* Load inject/spawn technique PIC */
 #define XAYAH_CMD_SHELLCODE_INJECT 0x206  /* Inject shellcode via loaded/builtin technique */
+#define XAYAH_CMD_SHELLCODE_SPAWN  0x207  /* Spawn sacrificial process + inject */
+#define XAYAH_CMD_PWD              0x208
+#define XAYAH_CMD_CD               0x209
+#define XAYAH_CMD_LS               0x20a
+#define XAYAH_CMD_CAT              0x20b
 
 /* ------------------------------------------------------------------ */
 /* Metadata flags                                                      */
@@ -74,6 +79,11 @@ VOID TaskExit(    PXPARSER Parser );
 VOID TaskInlineExecute( PXPARSER Parser );
 VOID TaskShellcodeLoad( PXPARSER Parser );
 VOID TaskShellcodeInject( PXPARSER Parser );
+VOID TaskShellcodeSpawn( PXPARSER Parser );
+VOID TaskPwd( PXPARSER Parser );
+VOID TaskCd( PXPARSER Parser );
+VOID TaskLs( PXPARSER Parser );
+VOID TaskCat( PXPARSER Parser );
 
 /* Send console output to the handler */
 VOID TransmitOutput( INT Type, PCHAR Data, INT Length );

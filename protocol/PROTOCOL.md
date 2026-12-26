@@ -148,7 +148,7 @@ Load a PIC inject technique (XOR-encrypted at rest). Optional: builtin inject is
 
 **Payload:**
 ```
-[u32: technique]   0x1 = inject, 0x2 = spawn (spawn not implemented)
+[u32: technique]   0x1 = inject, 0x2 = spawn
 [u32: format]      0x1 = bin, 0x2 = coff (coff not implemented)
 [bytes: binary]    Technique PIC (entry = start)
 ```
@@ -162,6 +162,36 @@ Inject shellcode into a remote process (loaded technique or builtin).
 [u32: pid]
 [u32: arch]        0x1 = x64, 0x2 = x86
 [bytes: payload]   Shellcode to inject
+[u64: offset]      Entry offset into payload
+[bytes: argv]      Optional argument blob
+[u32: flags]
+```
+
+### 0x208 - CMD_PWD
+
+No payload.
+
+### 0x209 - CMD_CD
+
+**Payload:** `[bytes: path]`
+
+### 0x20a - CMD_LS
+
+**Payload:** `[bytes: path]` (empty = current directory)
+
+### 0x20b - CMD_CAT
+
+**Payload:** `[bytes: path]` (max 512 KiB read in agent)
+
+### 0x207 - CMD_SHELLCODE_SPAWN
+
+Spawn a sacrificial process (suspended), inject shellcode, then resume (loaded spawn technique or builtin).
+
+**Payload:**
+```
+[u32: arch]        0x1 = x64, 0x2 = x86
+[bytes: spawn_to]  Host binary path (empty blob => agent default rundll32.exe)
+[bytes: payload]   Shellcode to run in the child
 [u64: offset]      Entry offset into payload
 [bytes: argv]      Optional argument blob
 [u32: flags]

@@ -1,3 +1,5 @@
+ENTRY(Start)
+
 SECTIONS
 {
     .text :

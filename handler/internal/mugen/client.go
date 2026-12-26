@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"math/rand"
 	"net/url"
+	"strings"
+	"time"
 
 	"xayah-handler/internal/logger"
 
@@ -95,6 +97,69 @@ func (c *Client) RegisterAgentDef(def *AgentDef) error {
 	}
 	logger.Info("Agent %s registered with Mugen", def.Name)
 	return nil
+}
+
+// EnsureExternalListener registers POST /{endpoint} on the teamserver HTTPS port
+// (Mugen External C2). Required for agent HTTP callbacks when the profile has no
+// External block (e.g. profiles/mugen.yaotl).
+func (c *Client) EnsureExternalListener(name, endpoint string) error {
+	if !c.authenticated {
+		return errors.New("mugen.EnsureExternalListener: not authenticated")
+	}
+	if name == "" || endpoint == "" {
+		return errors.New("mugen.EnsureExternalListener: name and endpoint required")
+	}
+
+	randID := generateRandID()
+
+	req := map[string]map[string]any{
+		"Head": {"Type": HeadListener, "RequestID": randID},
+		"Body": {
+			"Type":     BodyListenerExC2,
+			"Name":     name,
+			"Endpoint": endpoint,
+		},
+	}
+	if err := c.writeJSON(req); err != nil {
+		return fmt.Errorf("mugen.EnsureExternalListener: send: %w", err)
+	}
+
+	_ = c.conn.SetReadDeadline(time.Now().Add(15 * time.Second))
+	defer func() { _ = c.conn.SetReadDeadline(time.Time{}) }()
+
+	var raw RawMessage
+	if err := c.conn.ReadJSON(&raw); err != nil {
+		return fmt.Errorf("mugen.EnsureExternalListener: read response: %w", err)
+	}
+	err := parseExternalListenerResponse(&raw, randID)
+	if err != nil && strings.Contains(strings.ToLower(err.Error()), "already exist") {
+		return nil
+	}
+	return err
+}
+
+func parseExternalListenerResponse(raw *RawMessage, wantReqID string) error {
+	headType, _ := raw.Head["Type"].(string)
+	bodyType, _ := raw.Body["Type"].(string)
+	if headType != HeadListener || bodyType != BodyListenerExC2 {
+		return fmt.Errorf("unexpected teamserver message Head=%q Body=%q", headType, bodyType)
+	}
+	if rid, _ := raw.Head["RequestID"].(string); rid != "" && rid != wantReqID {
+		return fmt.Errorf("RequestID mismatch (got %q want %q)", rid, wantReqID)
+	}
+	exc2, _ := raw.Body["ExC2"].(map[string]any)
+	if exc2 == nil {
+		return errors.New("missing ExC2 in listener response")
+	}
+	success, _ := exc2["Success"].(bool)
+	if success {
+		return nil
+	}
+	errMsg, _ := exc2["Error"].(string)
+	if errMsg == "" {
+		errMsg = "teamserver rejected external listener"
+	}
+	return errors.New(errMsg)
 }
 
 // -------------------------------------------------------------------- //
@@ -358,6 +423,9 @@ func (c *Client) handleTaskAdd(msg RawMessage) {
 		respBody[k] = v
 	}
 	respBody["Command"] = base64.StdEncoding.EncodeToString(taskBytes)
+	if tid, ok := cmdBody["TaskID"].(string); ok && tid != "" {
+		respBody["TaskID"] = tid
+	}
 
 	reply := map[string]any{
 		"Head": msg.Head,

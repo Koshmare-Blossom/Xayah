@@ -278,6 +278,19 @@ func TestBuildNop(t *testing.T) {
 	}
 }
 
+func TestBuildShellcodeSpawn(t *testing.T) {
+	spawnTo := `C:\Windows\System32\notepad.exe`
+	payload := []byte{0x90, 0x90, 0xC3}
+	pkt := protocol.BuildShellcodeSpawn(protocol.ScArchX64, spawnTo, payload, 0, nil, 0)
+	if len(pkt) < 12 {
+		t.Fatalf("packet too short: %d", len(pkt))
+	}
+	cmd := binary.LittleEndian.Uint32(pkt[:4])
+	if cmd != protocol.CmdShellcodeSpawn {
+		t.Errorf("cmd: expected 0x%x, got 0x%x", protocol.CmdShellcodeSpawn, cmd)
+	}
+}
+
 func TestBuildSleep(t *testing.T) {
 	data := protocol.BuildSleep(5000)
 	if len(data) != 8 {

@@ -37,6 +37,11 @@ const (
 	CmdInlineExecute uint32 = 0x204 // Execute a Beacon Object File (COFF)
 	CmdShellcodeLoad   uint32 = 0x205 // Load inject/spawn technique PIC
 	CmdShellcodeInject uint32 = 0x206 // Inject shellcode via technique/builtin
+	CmdShellcodeSpawn  uint32 = 0x207 // Spawn sacrificial process + inject
+	CmdPwd             uint32 = 0x208
+	CmdCd              uint32 = 0x209
+	CmdLs              uint32 = 0x20a
+	CmdCat             uint32 = 0x20b
 
 	// shellcode-load technique / format
 	ScTechInject uint32 = 0x1
@@ -265,6 +270,46 @@ func BuildShellcodeInject(pid, arch uint32, payload []byte, offset uint64, argv 
 	pk.AddU32LE(CmdShellcodeInject)
 	pk.AddU32LE(pid)
 	pk.AddU32LE(arch)
+	pk.AddBytes(payload)
+	pk.AddU64LE(offset)
+	pk.AddBytes(argv)
+	pk.AddU32LE(flags)
+	return pk.Bytes()
+}
+
+// BuildShellcodeSpawn packs arch/spawn_to/payload/offset/argv/flags.
+func BuildPwd() []byte {
+	pk := NewPacker(4)
+	pk.AddU32LE(CmdPwd)
+	return pk.Bytes()
+}
+
+func BuildCd(path string) []byte {
+	pk := NewPacker(8 + len(path))
+	pk.AddU32LE(CmdCd)
+	pk.AddBytes([]byte(path))
+	return pk.Bytes()
+}
+
+func BuildLs(path string) []byte {
+	pk := NewPacker(8 + len(path))
+	pk.AddU32LE(CmdLs)
+	pk.AddBytes([]byte(path))
+	return pk.Bytes()
+}
+
+func BuildCat(path string) []byte {
+	pk := NewPacker(8 + len(path))
+	pk.AddU32LE(CmdCat)
+	pk.AddBytes([]byte(path))
+	return pk.Bytes()
+}
+
+func BuildShellcodeSpawn(arch uint32, spawnTo string, payload []byte, offset uint64, argv []byte, flags uint32) []byte {
+	pk := NewPacker(4 + 4 + 4 + len(spawnTo) + 4 + len(payload) + 8 + 4 + len(argv) + 4)
+	pk.AddU32LE(CmdShellcodeSpawn)
+	pk.AddU32LE(arch)
+	pk.AddBytes([]byte(spawnTo))
 	pk.AddBytes(payload)
 	pk.AddU64LE(offset)
 	pk.AddBytes(argv)

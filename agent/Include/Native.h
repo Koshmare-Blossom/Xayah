@@ -217,6 +217,16 @@ typedef BOOL (WINAPI *FN_CreateProcessA)(
     LPPROCESS_INFORMATION lpProcessInformation
 );
 
+typedef HANDLE (WINAPI *FN_CreateFileA)(
+    LPCSTR                lpFileName,
+    DWORD                 dwDesiredAccess,
+    DWORD                 dwShareMode,
+    LPSECURITY_ATTRIBUTES lpSecurityAttributes,
+    DWORD                 dwCreationDisposition,
+    DWORD                 dwFlagsAndAttributes,
+    HANDLE                hTemplateFile
+);
+
 typedef BOOL (WINAPI *FN_ReadFile)(
     HANDLE       hFile,
     LPVOID       lpBuffer,
@@ -227,6 +237,33 @@ typedef BOOL (WINAPI *FN_ReadFile)(
 
 typedef BOOL (WINAPI *FN_CloseHandle)(
     HANDLE hObject
+);
+
+typedef DWORD (WINAPI *FN_ResumeThread)(
+    HANDLE hThread
+);
+
+typedef DWORD (WINAPI *FN_GetCurrentDirectoryA)(
+    DWORD  nBufferLength,
+    LPSTR  lpBuffer
+);
+
+typedef BOOL (WINAPI *FN_SetCurrentDirectoryA)(
+    LPCSTR lpPathName
+);
+
+typedef HANDLE (WINAPI *FN_FindFirstFileA)(
+    LPCSTR            lpFileName,
+    LPWIN32_FIND_DATAA lpFindFileData
+);
+
+typedef BOOL (WINAPI *FN_FindNextFileA)(
+    HANDLE            hFindFile,
+    LPWIN32_FIND_DATAA lpFindFileData
+);
+
+typedef BOOL (WINAPI *FN_FindClose)(
+    HANDLE hFindFile
 );
 
 typedef BOOL (WINAPI *FN_PeekNamedPipe)(

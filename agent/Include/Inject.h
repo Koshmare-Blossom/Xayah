@@ -87,6 +87,29 @@ typedef DWORD ( *PINJECT_TECH )(
     DWORD        Flags
 );
 
+/* Spawn techniques need CreateProcess + ResumeThread in addition to Nt*. */
+typedef struct _XSPAWN_API {
+    XINJECT_API Inject;
+    BOOL (WINAPI *CreateProcessA)(
+        LPCSTR, LPSTR, LPSECURITY_ATTRIBUTES, LPSECURITY_ATTRIBUTES,
+        BOOL, DWORD, LPVOID, LPCSTR, LPSTARTUPINFOA, LPPROCESS_INFORMATION
+    );
+    DWORD (WINAPI *ResumeThread)( HANDLE );
+} XSPAWN_API, *PXSPAWN_API;
+
+typedef DWORD ( *PSPAWN_TECH )(
+    PXSPAWN_API Api,
+    PCHAR       SpawnTo,
+    DWORD       SpawnToLen,
+    BOOL        x64,
+    PVOID       Payload,
+    SIZE_T      Size,
+    UINT64      Offset,
+    PVOID       Argv,
+    SIZE_T      Argc,
+    DWORD       Flags
+);
+
 /* Builtin inject (Open -> Alloc RW -> Write -> RX -> CreateThreadEx). Never RWX. */
 DWORD InjectRemote(
     DWORD  Pid,
@@ -100,5 +123,20 @@ DWORD InjectRemote(
 );
 
 VOID InjectFillApi( PXINJECT_API Api );
+
+/* Builtin spawn: CREATE_SUSPENDED -> inject -> ResumeThread. */
+DWORD SpawnRemote(
+    PCHAR  SpawnTo,
+    DWORD  SpawnToLen,
+    BOOL   x64,
+    PVOID  Payload,
+    SIZE_T Size,
+    UINT64 Offset,
+    PVOID  Argv,
+    SIZE_T Argc,
+    DWORD  Flags
+);
+
+VOID SpawnFillApi( PXSPAWN_API Api );
 
 #endif /* XAYAH_INJECT_H */

@@ -32,11 +32,11 @@ What exists today, what is left, and the larger direction for Xayah.
 ### Behind Jhin (parity to close)
 
 - [x] Shellcode technique pipeline: `shellcode-load` / `shellcode-inject` (+ builtin fallback)
-- [ ] `shellcode-spawn` technique
+- [x] `shellcode-spawn` technique
 - [ ] Real Ekko (timer-queue + encrypt), not only XOR+NtDelay
 - [ ] CFG / call-target helpers where useful
 - [ ] Shipped BOF set + operator helpers (e.g. `ps` family)
-- [ ] Beacon API inject/spawn/token stubs filled enough for common BOFs
+- [x] Beacon API inject/spawn/token stubs filled enough for common BOFs
 
 ---
 
@@ -47,12 +47,12 @@ What exists today, what is left, and the larger direction for Xayah.
 - [x] `shellcode-load` (encrypted technique blob in memory)
 - [x] `shellcode-inject` wired to loaded technique (builtin if none)
 - [x] Minimal inject module (`tools/inject`, Open -> Alloc RW -> Write -> RX -> thread)
-- [ ] `shellcode-spawn`
-- [ ] Fill Beacon inject/spawn/token enough for TrustedSec-style BOFs
+- [x] `shellcode-spawn`
+- [x] Fill Beacon inject/spawn/token enough for TrustedSec-style BOFs
 
 ### 2. Beyond Jhin - operator surface
 
-- [ ] File system: `ls`, `cd`, `pwd`, `cat`, `upload`, `download`, `rm`, `mkdir`
+- [ ] File system: `ls`, `cd`, `pwd`, `cat`, `upload`, `download`, `rm`, `mkdir` (`pwd`/`cd`/`ls`/`cat` done)
 - [ ] Process: `ps`, `kill`, `getuid` / token info
 - [ ] Job / token impersonation where useful for FS and process ops
 - [ ] Cleaner structured task errors back to the operator

@@ -19,11 +19,12 @@ const (
 	HeadListener      = "Listener"
 
 	// "Body" message types
-	BodyAgentTask     = "AgentTask"
-	BodyAgentRegister = "AgentRegister"
-	BodyAgentResponse = "AgentResponse"
-	BodyAgentOutput   = "AgentOutput"
-	BodyAgentBuild    = "AgentBuild"
+	BodyAgentTask      = "AgentTask"
+	BodyAgentRegister  = "AgentRegister"
+	BodyAgentResponse  = "AgentResponse"
+	BodyAgentOutput    = "AgentOutput"
+	BodyAgentBuild     = "AgentBuild"
+	BodyListenerExC2   = "ListenerAddExC2"
 
 	// Console message types
 	MsgGood  = "Good"

@@ -1,3 +1,6 @@
+# Local Python venv (pefile for extract.py)
+.venv/
+
 # Build artefacts
 bin/
 agent/Bin/

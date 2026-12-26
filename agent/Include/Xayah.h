@@ -78,10 +78,17 @@ typedef struct _INSTANCE {
         FN_FreeLibrary           FreeLibrary;
         FN_CreatePipe            CreatePipe;
         FN_CreateProcessA        CreateProcessA;
+        FN_ResumeThread          ResumeThread;
+        FN_CreateFileA           CreateFileA;
         FN_ReadFile              ReadFile;
         FN_CloseHandle           CloseHandle;
         FN_PeekNamedPipe         PeekNamedPipe;
         FN_TerminateProcess      TerminateProcess;
+        FN_GetCurrentDirectoryA  GetCurrentDirectoryA;
+        FN_SetCurrentDirectoryA  SetCurrentDirectoryA;
+        FN_FindFirstFileA        FindFirstFileA;
+        FN_FindNextFileA         FindNextFileA;
+        FN_FindClose             FindClose;
 
         /* msvcrt (BeaconPrintf / BeaconFormatPrintf) */
         FN_vsnprintf             vsnprintf;
@@ -153,7 +160,10 @@ typedef struct _INSTANCE {
     struct {
         PINJECT_TECH Inject;
         SIZE_T       InjectLength;
-        UINT32       Key[ 4 ];
+        PSPAWN_TECH  Spawn;
+        SIZE_T       SpawnLength;
+        UINT32       InjectKey[ 4 ];
+        UINT32       SpawnKey[ 4 ];
         UINT32       Rng;
     } Shellcode;
 

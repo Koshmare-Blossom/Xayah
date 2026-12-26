@@ -35,6 +35,7 @@ STRINGS = {
     "XS_CT_HDR":    "Content-Type: application/octet-stream",
     # ScoffLdr SEC_IMAGE cover (System32)
     "XS_STOMP_PATH": "C:\\Windows\\System32\\xpsservices.dll",
+    "XS_SPAWN_DEFAULT": "C:\\Windows\\System32\\rundll32.exe",
 }
 
 
